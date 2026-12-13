@@ -1,0 +1,14 @@
+PORTFÓLIO — LETICIA UCHÔA PEREIRA
+
+Como visualizar
+1. Extraia a pasta do ZIP.
+2. Abra index.html em um navegador moderno.
+
+Como publicar
+Envie o conteúdo desta pasta para a raiz do seu serviço de hospedagem estática. Mantenha a pasta assets junto de index.html; as imagens usam caminhos relativos.
+
+Imagens
+Os arquivos WebP são usados para carregamento mais leve. Os JPEG originais também foram preservados na pasta assets.
+
+Prévia para compartilhamento
+Ao definir o domínio público definitivo, atualize a propriedade og:image no início do index.html para usar o endereço absoluto da imagem hospedada (ex.: https://seu-dominio.com/assets/leticia.jpg). Isso melhora a prévia em redes sociais.
