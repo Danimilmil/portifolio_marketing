@@ -5,10 +5,19 @@ Como visualizar
 2. Abra index.html em um navegador moderno.
 
 Como publicar
-Envie o conteúdo desta pasta para a raiz do seu serviço de hospedagem estática. Mantenha a pasta assets junto de index.html; as imagens usam caminhos relativos.
+Envie o conteúdo desta pasta para a raiz do seu serviço de hospedagem estática (Vercel, GitHub Pages, Netlify). Mantenha a pasta assets junto de index.html; as imagens usam caminhos relativos.
 
-Imagens
-Os arquivos WebP são usados para carregamento mais leve. Os JPEG originais também foram preservados na pasta assets.
+Novidades desta versão
+- Quatro Pins com capas e links integrados ao carrossel existente; sem cards separados (setas, pontos e arraste no celular).
+- Tela de carregamento refeita para o mobile, com brilho na porcentagem, barra de progresso real e opção de pular com um toque.
+- Pinterest no contato e nos projetos; perfil: https://pin.it/2vFkH95Sp.
+- Botão "Entre em contato" destacado, com link de e-mail e ajuste de largura no celular; navbar em negrito.
+- Textos de apresentação e seção de contato mais chamativos.
+- Chamada inicial "Ideias que conectam" e convite "Role para descobrir" com seta animada, inclusive no celular; contraste do destaque de marketing reforçado e história de "Sobre mim" reorganizada em etapas.
+- Cabeçalhos e cartões das seções ajustados para empilhar e ocupar a largura no celular.
+- Site mais fluido no celular e no computador (rolagem, animações e efeitos otimizados).
+
+As capas do carrossel estão em assets/projetos/. Detalhes completos: veja README.md
 
 Prévia para compartilhamento
-Ao definir o domínio público definitivo, atualize a propriedade og:image no início do index.html para usar o endereço absoluto da imagem hospedada (ex.: https://seu-dominio.com/assets/leticia.jpg). Isso melhora a prévia em redes sociais.
+og:image já aponta para https://portifoliomarketing.vercel.app/assets/leticia.jpg. Se o domínio mudar, atualize essa linha no início do index.html.

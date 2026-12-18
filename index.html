@@ -9,13 +9,16 @@
 <meta property="og:title" content="Leticia Uchôa Pereira — Marketing & Comunicação" />
 <meta property="og:description" content="Portfólio de Leticia Uchôa Pereira: marketing, comunicação visual e conteúdo, com olhar de Cidade Tiradentes, São Paulo." />
 <meta property="og:locale" content="pt_BR" />
-<meta property="og:image" content="assets/leticia.jpg" />
+<meta property="og:image" content="https://portifoliomarketing.vercel.app/assets/leticia.jpg" />
+<meta name="twitter:image" content="https://portifoliomarketing.vercel.app/assets/leticia.jpg" />
+<link rel="preload" as="image" href="assets/leticia.webp" fetchpriority="high" />
 <meta name="twitter:card" content="summary_large_image" />
 <title>Leticia Uchôa Pereira | Marketing & Comunicação</title>
 <script>
-  // Marca a página antes da primeira pintura: ativa animações via JS e pula a intro em visitas repetidas.
-  document.documentElement.classList.add('js');
-  try { if (sessionStorage.getItem('lu-intro')) document.documentElement.classList.add('seen'); sessionStorage.setItem('lu-intro', '1'); } catch (e) {}
+  // Marca a página antes da primeira pintura: ativa animações via JS e mostra o carregamento só na primeira visita da sessão.
+  var d = document.documentElement;
+  d.classList.add('js');
+  try { if (sessionStorage.getItem('lu-intro')) d.classList.add('seen'); else d.classList.add('loading'); sessionStorage.setItem('lu-intro', '1'); } catch (e) { d.classList.add('loading'); }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,18 +29,7 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit}::selection{background:var(--pink);color:#fff}.grain{position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.15'/%3E%3C/svg%3E")}
 
 /* ---------- Imersão: intro, progresso, brilho ---------- */
-.intro{position:fixed;inset:0;z-index:100;background:var(--ink);color:#fff;display:grid;place-items:center;animation:introOut .85s cubic-bezier(.77,0,.18,1) .95s forwards;cursor:pointer}
-.seen .intro,.intro.skip{display:none}
-.intro-inner{text-align:center}
-.intro-mark{font-family:'Playfair Display',serif;font-size:clamp(64px,12vw,128px);font-weight:700;letter-spacing:-4px;line-height:1;animation:introMark .7s var(--ease) both}
-.intro-mark span{color:var(--pink)}
-.intro-words{margin-top:18px;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:#cfc8d0;animation:fadeUp .6s var(--ease) .25s both}
-.intro-words b{color:var(--pink);font-weight:400;margin:0 8px}
-.intro-bar{width:min(220px,50vw);height:2px;background:#ffffff1f;margin:26px auto 0;overflow:hidden}
-.intro-bar:after{content:"";display:block;height:100%;background:var(--pink);transform-origin:0;animation:bar .9s cubic-bezier(.6,0,.2,1) both}
-@keyframes introOut{to{transform:translateY(-100%);visibility:hidden}}
-@keyframes introMark{from{opacity:0;transform:translateY(40px) scale(.96);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
-@keyframes bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* ---------- Carregamento (loader) ---------- */
 @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes lineUp{from{transform:translateY(108%)}to{transform:none}}
 @keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(12deg)}}
@@ -45,13 +37,13 @@
 @keyframes marquee{to{transform:translateX(-50%)}}
 .progress{position:fixed;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--pink),var(--pink2));transform-origin:0 50%;transform:scaleX(var(--p,0));z-index:30;pointer-events:none}
 
-nav{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 6vw;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fffafdE8;backdrop-filter:blur(16px);z-index:10}.brand{font-family:'Playfair Display',serif;font-size:25px;font-weight:700;letter-spacing:-1.5px}.brand span{color:var(--pink)}.navlinks{display:flex;gap:30px;font-size:12px;text-transform:uppercase;letter-spacing:1.3px}.navlinks a{transition:.2s;position:relative}.navlinks a:after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--pink);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}.navlinks a:hover,.navlinks a.active{color:var(--pink)}.navlinks a:hover:after,.navlinks a.active:after{transform:scaleX(1)}.navlinks a.hot{color:var(--pink);font-weight:700}.menu{display:none;border:0;background:none;font-size:25px}
+nav{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 6vw;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fffafdE8;backdrop-filter:blur(16px);z-index:10}.brand{font-family:'Playfair Display',serif;font-size:25px;font-weight:700;letter-spacing:-1.5px}.brand span{color:var(--pink)}.navlinks{display:flex;gap:30px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.3px}.navlinks a{transition:.2s;position:relative}.navlinks a:after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--pink);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}.navlinks a:hover,.navlinks a.active{color:var(--pink)}.navlinks a:hover:after,.navlinks a.active:after{transform:scaleX(1)}.navlinks a.hot{color:var(--pink);font-weight:700}.menu{display:none;border:0;background:none;font-size:25px}
 
 /* ---------- Hero ---------- */
 .hero{min-height:690px;padding:90px 8vw 75px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;position:relative;isolation:isolate;overflow:hidden}
 .hero-glow{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(520px circle at var(--mx,72%) var(--my,45%),#f2298324,transparent 62%),radial-gradient(420px circle at 12% 90%,#d8d9df55,transparent 70%)}
 .rise{animation:fadeUp .9s var(--ease) both;animation-delay:calc(var(--base) + var(--d,0s))}
-.eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:12px}.eyebrow:before{content:"";width:28px;height:1px;background:var(--pink)}
+.eyebrow{font-size:10px;font-weight:700;letter-spacing:2.3px;text-transform:uppercase;color:#625763;display:flex;align-items:center;gap:12px}.eyebrow:before{content:"";width:32px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--pink),#ff9cc4)}
 h1{font-family:'Playfair Display',serif;font-size:clamp(62px,8vw,116px);line-height:.83;letter-spacing:-5px;margin:28px 0 25px;font-weight:600}
 .ln{display:block;overflow:hidden;padding:.14em 0 .08em;margin:-.14em 0 -.08em}
 .ln-i{display:inline-block;animation:lineUp 1s var(--ease) both;animation-delay:calc(var(--base) + var(--d,0s))}
@@ -70,8 +62,10 @@ h1{font-family:'Playfair Display',serif;font-size:clamp(62px,8vw,116px);line-hei
 .chip-open{right:-18px;top:46px;background:#fff;color:var(--ink);border:1px solid var(--line)}
 .chip-open i{width:8px;height:8px;border-radius:50%;background:#3ccf8e;animation:pulse 1.6s infinite}
 .hero-art .spark{z-index:1;text-shadow:0 2px 8px #fff;animation:float 6s ease-in-out infinite}.spark{position:absolute;color:var(--pink);font-size:48px}.s1{top:8%;left:3%}.s2{bottom:12%;left:5%;font-size:30px;color:#aeb0b8;animation-delay:-2s!important}.s3{top:15%;right:4%;font-size:28px;color:#aeb0b8;animation-delay:-4s!important}
-.scroll-cue{position:absolute;left:8vw;bottom:26px;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px}
-.scroll-cue:before{content:"";width:1px;height:34px;background:linear-gradient(var(--pink),transparent)}
+.scroll-cue{position:absolute;left:8vw;bottom:26px;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#625763;display:flex;align-items:center;gap:11px}
+.scroll-cue:before{content:"";width:1px;height:32px;background:linear-gradient(var(--pink),transparent)}
+.scroll-cue-arrow{display:grid;place-items:center;width:28px;height:28px;border:1px solid #edc6d8;border-radius:50%;background:#fffafd;color:var(--pink);font-size:16px;font-weight:500;line-height:1;animation:scrollArrow 1.8s ease-in-out infinite}
+@keyframes scrollArrow{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
 
 /* ---------- Faixa de marketing ---------- */
 .marquee{background:var(--ink);color:#fff;overflow:hidden;padding:20px 0;border-block:1px solid #000}
@@ -121,9 +115,9 @@ section{padding:105px 8vw;position:relative}.section-head{display:flex;align-ite
 .js .reveal.in{opacity:1;transform:none}
 
 @media(max-width:1000px){.mk-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:800px){nav{padding:0 5vw}.navlinks{gap:14px;font-size:10px}.hero{grid-template-columns:1fr;padding:60px 7vw 70px;min-height:auto}.hero-art{min-height:350px;grid-row:1;margin-bottom:20px}.hero-photo{height:390px}.photo-wrap{width:min(330px,86%)}.chip-event{left:-10px}.chip-open{right:-8px}h1{font-size:clamp(62px,14vw,100px)}.about-grid,.contact-inner{grid-template-columns:1fr}.about-city-photo{height:280px}.about-photo-wrap{margin-bottom:28px}section{padding:75px 7vw}.gallery{grid-template-columns:1fr 1fr;grid-auto-rows:230px}.project-card:nth-child(1){grid-row:span 1}.project-card:nth-child(4){grid-column:span 2}.skill-grid{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr;gap:15px}.step{padding:20px 10px 10px 0}.section-head{display:block}.project-intro{margin-top:20px}.scroll-cue{display:none}.manifesto{margin-top:60px}}
+@media(max-width:800px){nav{padding:0 5vw}.navlinks{gap:14px;font-size:10px}.hero{grid-template-columns:1fr;padding:60px 7vw 70px;min-height:auto}.hero-art{min-height:350px;grid-row:1;margin-bottom:20px}.hero-photo{height:390px}.photo-wrap{width:min(330px,86%)}.chip-event{left:-10px}.chip-open{right:-8px}h1{font-size:clamp(62px,14vw,100px)}.about-grid,.contact-inner{grid-template-columns:1fr}.about-city-photo{height:280px}.about-photo-wrap{margin-bottom:28px}section{padding:75px 7vw}.gallery{grid-template-columns:1fr 1fr;grid-auto-rows:230px}.project-card:nth-child(1){grid-row:span 1}.project-card:nth-child(4){grid-column:span 2}.skill-grid{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr;gap:15px}.step{padding:20px 10px 10px 0}.section-head{display:block}.project-intro{margin-top:20px}.scroll-cue{position:relative;left:auto;bottom:auto;justify-self:start;align-self:start;gap:9px;margin:22px 0 0;padding:7px 12px;border:1px solid #f0dce6;border-radius:99px;background:#fffafd;box-shadow:0 8px 18px #76536412;font-size:8.5px;letter-spacing:1.7px}.scroll-cue:before{width:22px;height:1px;background:linear-gradient(90deg,var(--pink),#ff9cc4)}.scroll-cue-arrow{width:24px;height:24px}.about-photo-wrap{margin-bottom:28px}.about-chapter{gap:10px;padding:14px 0}.about-chapter-copy h3{font-size:18px}.about-chapter-copy p{font-size:13px!important}.manifesto{margin-top:60px}}
 @media(max-width:520px){.navlinks{display:none}.menu{display:block}.hero-art{min-height:280px}.hero-photo{height:340px}.photo-wrap{width:min(280px,82%)}.chip{font-size:9px;padding:8px 11px}.gallery{grid-template-columns:1fr;grid-auto-rows:250px}.project-card:nth-child(4){grid-column:span 1}.mk-grid{grid-template-columns:1fr}.mk-card{min-height:0}.skill-grid{grid-template-columns:1fr 1fr}.skill{padding:18px 15px;min-height:140px}.steps{grid-template-columns:1fr}.contact h2{font-size:48px}footer{gap:10px;flex-wrap:wrap}.float-cta{right:14px;bottom:14px;padding:12px 16px}}
-@media(prefers-reduced-motion:reduce){.intro{display:none}.rise,.ln-i,.hero-art,.hero-art .spark,.marquee-track,.chip-open i{animation:none!important}.js .reveal{opacity:1;transform:none;transition:none}.js .manifesto .w{opacity:1}html{scroll-behavior:auto}.about-city-photo{transform:scale(1.12)}}
+@media(prefers-reduced-motion:reduce){.loader{display:none}.rise,.ln-i,.hero-art,.hero-art .spark,.marquee-track,.chip-open i{animation:none!important}.js .reveal{opacity:1;transform:none;transition:none}.js .manifesto .w{opacity:1}html{scroll-behavior:auto}.about-city-photo{transform:scale(1.12)}}
 
 /* Refinamentos de acessibilidade, navegação e apresentação */
 html{scroll-padding-top:86px}
@@ -168,6 +162,12 @@ section[id],header[id]{scroll-margin-top:86px}
 .about-text p{position:relative;z-index:1;margin:0 0 16px;font-size:14px;line-height:1.8;color:#5d5660}
 .about-text p.about-lead{font-size:15px;color:#4b424b}
 .about-text strong{color:#b7195c}
+.about-text p.about-lead{font-size:16px;line-height:1.78;color:#403640}
+.about-chapters{margin:22px 0 18px;border-top:1px solid #f0dce6}
+.about-chapter{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;padding:16px 0;border-bottom:1px solid #f0dce6}
+.about-chapter-no{display:grid;place-items:center;width:28px;height:28px;border:1px solid #f2c8da;border-radius:50%;background:#fff0f6;color:#b7195c;font-size:10px;font-weight:700}
+.about-chapter-copy h3{margin:1px 0 6px;color:#28232a;font:600 19px/1.2 'Playfair Display',serif}
+.about-chapter-copy p{margin:0!important;font-size:13.5px!important;line-height:1.72!important}
 .about-tags{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:21px 0 17px}
 .about-tags-label{margin-right:3px;color:#938892;font-size:10px;text-transform:uppercase;letter-spacing:1px;font-weight:700}
 .about-tags span:not(.about-tags-label){padding:7px 11px;border:1px solid #edd6e1;background:#fff;border-radius:99px;color:#655a63;font-size:10px;letter-spacing:.2px}
@@ -322,19 +322,198 @@ img{max-width:100%}
   .pill.solid:hover{background:var(--pink);border-color:var(--pink);color:#fff;box-shadow:none}
   .float-cta:hover{background:var(--ink)}
 }
+/* ===== Carregamento (loader) — leve e ajustado ao mobile ===== */
+.loader{position:fixed;inset:0;z-index:120;height:100vh;height:100dvh;display:grid;place-items:center;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;color:#fff;background:radial-gradient(circle at 50% 38%,#2c1e28,#17151a 72%);transition:transform .8s cubic-bezier(.77,0,.18,1);will-change:transform}
+.seen .loader{display:none}
+html.loading,html.loading body{overflow:hidden}
+html.loading .rise,html.loading .ln-i,html.loading .hero-art,html.loading .spark{animation-play-state:paused}
+.loader.out{transform:translate3d(0,-100%,0)}
+.loader-inner{width:100%;text-align:center;padding:0 20px}
+.loader-mark{font-family:'Playfair Display',serif;font-size:clamp(58px,18vw,128px);font-weight:700;letter-spacing:-4px;line-height:1;animation:loaderMark .8s var(--ease) both}
+.loader-mark span{color:var(--pink)}
+.loader-words{margin:16px auto 0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 10px;max-width:100%;font-size:clamp(9px,2.6vw,11px);letter-spacing:clamp(1.6px,.9vw,4px);text-transform:uppercase;color:#cfc8d0;animation:fadeUp .6s var(--ease) .2s both}
+.loader-words i{color:var(--pink);font-style:normal}
+.loader-bar{width:min(240px,62vw);height:2px;margin:22px auto 12px;border-radius:2px;background:#ffffff1f;overflow:hidden}
+.loader-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--pink2))}
+.loader-pct{font-size:10px;letter-spacing:3px;color:#8f8690;font-variant-numeric:tabular-nums}
+@keyframes loaderMark{from{opacity:0;transform:translateY(30px) scale(.96)}to{opacity:1;transform:none}}
+@media(max-height:480px){.loader-mark{font-size:52px}.loader-words{margin-top:8px}.loader-bar{margin:14px auto 8px}}
+
+/* ===== Textos de apresentação das seções ===== */
+.section-head .intro-card{align-self:flex-end;margin-bottom:2px}
+.intro-card{position:relative;isolation:isolate;width:min(430px,100%);padding:26px 28px 24px;border:1px solid #f0d3e1;border-radius:18px;background:linear-gradient(145deg,#fff 0%,#fff2f8 100%);box-shadow:0 18px 44px #d91e7012;transition:transform .35s var(--ease),box-shadow .35s,border-color .3s}
+.intro-card:before{content:"";position:absolute;z-index:1;top:-1px;left:28px;width:66px;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,var(--pink),#ff9cc4)}
+.intro-card:after{content:"“";position:absolute;z-index:-1;right:14px;bottom:-40px;font:700 130px/.9 'Playfair Display',serif;color:#f9dfec;pointer-events:none}
+.intro-tag{display:inline-flex;align-items:center;gap:9px;margin-bottom:12px;font-size:9.5px;font-weight:700;letter-spacing:2.2px;text-transform:uppercase;color:var(--pink)}
+.intro-tag i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#fde1ed;box-shadow:0 0 0 4px #fde1ed66;font-style:normal;font-size:11px}
+.intro-card p{margin:0;font-family:'Playfair Display',serif;font-size:clamp(16.5px,1.4vw,19.5px);line-height:1.5;color:#574d56}
+.intro-card p em{color:var(--pink);font-style:italic}
+.intro-card p strong{font-weight:600;color:var(--ink)}
+.intro-card:hover{transform:translateY(-3px);border-color:#ecb0cc;box-shadow:0 26px 54px #d91e7020}
+.marketing .intro-card{background:linear-gradient(145deg,#ffffff10,#f2298318);border-color:#ffffff24;box-shadow:0 18px 44px #0003}
+.marketing .intro-card:after{color:#ffffff12}
+.marketing .intro-card p{color:#ece1eb}
+.marketing .intro-tag{color:#ff9cc4}
+.marketing .intro-tag i{background:#f2298340;box-shadow:0 0 0 4px #f2298322}
+.marketing .intro-card p em{color:#ffb1d0}
+.marketing .intro-card p strong{color:#fff;font-weight:700;text-shadow:0 0 12px #ffffff35}
+.marketing .intro-card:hover{border-color:#ef579a99}
+
+.slide-word{position:absolute;left:24px;bottom:18px;font:italic 600 clamp(56px,6.2vw,96px)/.9 'Playfair Display',serif;letter-spacing:-3px;color:#ffffff4d;white-space:nowrap;text-shadow:0 10px 30px #0002}
+.slide-badge{position:absolute;right:22px;bottom:22px;width:62px;height:62px;display:grid;place-items:center;border:1px solid #ffffff5c;border-radius:50%;background:#ffffff1f;color:#fff;font:700 19px 'Playfair Display',serif;letter-spacing:-1px;box-shadow:0 10px 26px #0002}
+@media(max-width:900px){.slide-word{font-size:52px;left:20px;bottom:14px;letter-spacing:-2px}.slide-badge{width:50px;height:50px;font-size:16px;right:18px;bottom:18px}}
+/* ===== Carrossel "para quem eu crio" ===== */
+.audience{background:radial-gradient(ellipse at 92% 0,#ffe7f1 0,transparent 34%),radial-gradient(ellipse at 0 100%,#f1f0f4 0,transparent 30%),linear-gradient(180deg,#fff,#fffafd);border-bottom:1px solid var(--line);overflow:hidden}
+.audience .section-head{margin-bottom:36px}
+.carousel{position:relative;outline:none}
+.carousel:focus-visible{outline:3px solid var(--pink);outline-offset:8px;border-radius:24px}
+.carousel-viewport{overflow:hidden;border-radius:22px;touch-action:pan-y;cursor:grab}
+.carousel-viewport.dragging{cursor:grabbing}
+.carousel-track{display:flex;will-change:transform;transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.carousel-track.no-anim{transition:none}
+.slide{flex:0 0 100%;min-width:0;display:grid;grid-template-columns:.8fr 1.2fr;min-height:430px;background:#fff;border:1px solid #f0dce6;border-radius:22px;overflow:hidden;box-shadow:0 26px 64px #7b385317;user-select:none;-webkit-user-select:none}
+.slide-visual{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;padding:30px;color:#fff;background:linear-gradient(150deg,#f9c6da,#e2458e 58%,#a8125a)}
+.slide-pin{display:block;min-height:430px;padding:0;background:#201a20;color:#fff;text-decoration:none}
+.slide-pin:before{display:none}
+.slide-pin-blur{position:absolute;inset:-12px;width:calc(100% + 24px);height:calc(100% + 24px);object-fit:cover;filter:blur(20px) saturate(.8);opacity:.58;transform:scale(1.04)}
+.slide-pin-image{position:absolute;z-index:1;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 24px #17151a30)}
+.slide-pin:after{content:"";position:absolute;z-index:2;inset:55% 0 0;pointer-events:none;background:linear-gradient(transparent,#17151a82)}
+.slide-pin .slide-num{z-index:3;top:18px;left:18px;padding:9px 11px;border:1px solid #ffffff70;border-radius:99px;background:#21182191;color:#fff;font-size:9px;letter-spacing:1.8px}
+.pin-overlay{position:absolute;z-index:4;right:18px;bottom:18px;display:inline-flex;align-items:center;gap:9px;padding:10px 14px;border:1px solid #ffffffa8;border-radius:99px;background:#fffdf2;color:#312731;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;box-shadow:0 8px 22px #21182135;transition:background .2s,color .2s,transform .2s}
+.pin-overlay b{color:var(--pink);font-size:13px}
+.slide-pin:hover .pin-overlay{background:var(--pink);color:#fff;transform:translateY(-2px)}
+.slide-pin:hover .pin-overlay b{color:#fff}
+
+.slide:nth-child(2) .slide-visual{background:linear-gradient(150deg,#f6e8f2,#c47ab1 55%,#6c2a62)}
+.slide:nth-child(3) .slide-visual{background:linear-gradient(150deg,#ffe8d8,#f08fb0 55%,#d91e70)}
+.slide:nth-child(4) .slide-visual{background:linear-gradient(150deg,#eeecf1,#9c9aa8 60%,#3d3a46)}
+.slide:nth-child(5) .slide-visual{background:linear-gradient(150deg,#2a1c26,#5b1a3b 58%,#d91e70)}
+.slide-visual:before{content:"";position:absolute;z-index:-1;width:340px;height:340px;right:-110px;top:-110px;border:1px solid #ffffff45;border-radius:50%;box-shadow:0 0 0 28px #ffffff14,0 0 0 56px #ffffff0c}
+.slide-num{position:absolute;top:26px;left:30px;font-size:11px;letter-spacing:3px;color:#fff;opacity:.92}
+.slide-orn{position:absolute;top:20px;right:26px;font-size:38px;line-height:1;animation:float 7s ease-in-out infinite}
+.slide-body{position:relative;padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;justify-content:center}
+.slide-tag{align-self:flex-start;padding:7px 14px;border-radius:99px;background:#fff0f6;border:1px solid #f3cfe0;color:var(--pink);font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+.slide-body h3{margin:20px 0 14px;max-width:580px;font:500 clamp(28px,3.3vw,46px)/1.06 'Playfair Display',serif;letter-spacing:-1px}
+.slide-body h3 em{color:var(--pink)}
+.slide-body p{margin:0;max-width:500px;font-size:15px;line-height:1.7;color:#655a63}
+.slide-list{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:9px}
+.slide-list li{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border:1px solid #eed6e1;border-radius:99px;background:#fffafd;font-size:12px;color:#514a53}
+.slide-list li:before{content:"✦";color:var(--pink);font-size:11px}
+.slide-cta{margin-top:28px;align-self:flex-start}
+.carousel-ui{display:flex;align-items:center;gap:18px;margin-top:22px}
+.car-btn{width:52px;height:52px;flex:none;display:grid;place-items:center;border:1px solid #e7d3dd;border-radius:50%;background:#fff;color:var(--ink);font-size:18px;cursor:pointer;transition:background .25s,color .25s,border-color .25s,transform .25s var(--ease)}
+.car-btn:hover{background:var(--pink);border-color:var(--pink);color:#fff;transform:translateY(-2px)}
+.car-btn:active{transform:scale(.95)}
+.car-dots{display:flex;gap:8px;flex:1;min-width:0}
+.car-dots button{width:26px;height:4px;padding:0;border:0;border-radius:99px;background:#ecd6e0;cursor:pointer;transition:background .3s,width .5s var(--ease)}
+.car-dots button[aria-current="true"]{width:52px;background:var(--pink)}
+.car-count{font-size:11px;letter-spacing:2px;color:#8a7f88;font-variant-numeric:tabular-nums;white-space:nowrap}
+.car-count b{font-size:14px;color:var(--ink)}
+.car-hint{display:none;font-size:10px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--pink);white-space:nowrap;animation:hintNudge 2.4s ease-in-out infinite}
+@keyframes hintNudge{0%,100%{transform:translateX(0);opacity:.75}50%{transform:translateX(6px);opacity:1}}
+@media(hover:none){.car-hint{display:inline}.car-count{display:none}}
+@media(prefers-reduced-motion:reduce){.car-hint{animation:none}}
+.car-progress{height:2px;margin-top:14px;border-radius:2px;background:#f3e4eb;overflow:hidden}
+.car-progress i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--pink2));transform-origin:0 50%;transform:scaleX(0)}
+.car-progress i.run{animation:carBar var(--dur,6500ms) linear forwards}
+.carousel.paused .car-progress i{animation-play-state:paused}
+@keyframes carBar{to{transform:scaleX(1)}}
+@media(max-width:900px){.slide{grid-template-columns:1fr;min-height:0}.slide-visual{min-height:180px;padding:22px}.slide-num{top:16px;left:22px}.slide-orn{top:12px;right:20px;font-size:28px}.slide-body{padding:26px 24px 30px}.slide-body h3{font-size:clamp(26px,6.8vw,34px)}.slide-body p{font-size:14px}.slide-list li{font-size:11.5px;padding:8px 11px}.carousel,.carousel-viewport{border-radius:18px}.intro-card{width:100%}}
+@media(max-width:520px){.car-btn{width:46px;height:46px}.carousel-ui{gap:12px}.slide-visual{min-height:150px}.slide-list{gap:7px}.slide-cta{width:100%}.slide-cta .pill{width:100%;justify-content:space-between}.car-dots button{width:18px}.car-dots button[aria-current="true"]{width:38px}}
+@media(hover:none){.carousel-viewport{cursor:default}.car-btn:hover{background:#fff;border-color:#e7d3dd;color:var(--ink);transform:none}}
+@media(prefers-reduced-motion:reduce){.carousel-track{transition:none}.slide-orn{animation:none}.car-progress{display:none}}
+
+/* ===== Contato mais chamativo ===== */
+.contact{padding-bottom:110px}
+@media(max-width:1100px){.contact-inner{grid-template-columns:minmax(0,1fr);gap:32px}.contact-copy p.contact-lead{max-width:640px}}
+.contact-copy p.contact-lead{margin:0;max-width:470px;font-size:15px;line-height:1.75;color:#4f4650}
+.contact-actions{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-top:28px}
+.contact .contact-cta{margin-top:0;min-height:58px;padding:16px 24px;gap:24px;font-weight:700;letter-spacing:1.25px;box-shadow:0 14px 30px #d91e7038}
+.contact .contact-cta b{font-size:17px;transition:transform .25s var(--ease)}
+.contact .contact-cta:hover{background:var(--pink2);border-color:var(--pink2);box-shadow:0 18px 38px #d91e7045;transform:translateY(-3px)}
+.contact .contact-cta:hover b{color:#fff;transform:translate(2px,-2px)}
+@media(max-width:520px){.contact-actions{width:100%;align-items:stretch}.contact .contact-cta{width:100%;justify-content:space-between;padding:16px 20px}.contact-badge{align-self:flex-start}}
+
+.contact-badge{display:inline-flex;align-items:center;gap:10px;margin:0;padding:10px 17px 10px 13px;border:1px solid #f0d3e1;border-radius:99px;background:#fff;box-shadow:0 12px 28px #d91e7016;font-size:10.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#514a53}
+.contact-badge i{width:9px;height:9px;border-radius:50%;background:#3ccf8e;animation:pulse 1.6s infinite}
+.contact .socials{position:relative;padding:26px;border:1.5px solid transparent;border-radius:22px;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(140deg,#f29ac1,#fff 42%,#e7d3dd) border-box;box-shadow:0 30px 70px #7b38531c;-webkit-backdrop-filter:none;backdrop-filter:none}
+.contact .socials:before{content:"✧";position:absolute;top:-26px;right:28px;font-size:44px;color:var(--pink)}
+.socials-heading{margin-bottom:8px}
+.socials a{min-height:62px;gap:14px;font-size:13px;border-radius:14px;font-weight:600;color:var(--ink)}
+.socials a b{width:40px;height:40px;flex:none;border-radius:12px;font-size:14px;background:linear-gradient(145deg,#fff0f6,#fcdcea);box-shadow:inset 0 0 0 1px #f6cfe0}
+.s-txt{display:flex;flex-direction:column;gap:2px;min-width:0;overflow-wrap:anywhere;font-size:13px}
+.s-k{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#a3969f}
+.s-go{margin-left:auto;flex:none;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#b8abb4;transition:color .25s,transform .3s var(--ease)}
+.socials a:hover .s-go{color:var(--pink);transform:translateX(4px)}
+@media(max-width:520px){.contact{padding-bottom:96px}.contact .socials{padding:18px 16px}.socials a{min-height:58px;padding:12px 14px}.s-go{display:none}.contact .socials:before{right:18px;font-size:36px;top:-20px}}
+
+/* ===== Fluidez e desempenho ===== */
+@media(max-width:900px){nav{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fffafdf5}}
+.about-city-photo{will-change:transform}
+@media(max-width:520px){.float-cta{width:54px;height:54px;padding:0;justify-content:center;font-size:0;gap:0}.float-cta b{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.about-city-photo{will-change:auto}}
+
+/* Ajustes solicitados: setas sobre os posts e seções empilhadas no celular */
+.carousel-viewport{position:relative}
+.carousel-arrows{position:absolute;z-index:8;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 14px;pointer-events:none}
+.carousel-arrows .car-btn{pointer-events:auto;width:50px;height:50px;border:1px solid #ffffffb8;background:#fffdfdF2;color:#b7195c;font-size:26px;line-height:1;box-shadow:0 8px 22px #21182126;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.carousel-arrows .car-btn:hover{background:var(--pink);border-color:var(--pink);color:#fff;transform:scale(1.06)}
+.carousel-ui{justify-content:center;min-height:36px}
+@media(min-width:901px){.carousel-arrows{width:40%;right:auto}}
+@media(max-width:900px){
+  .carousel-arrows{width:100%;right:0;height:clamp(320px,105vw,430px);bottom:auto;align-items:center;padding:0 12px}
+  .carousel-arrows .car-btn{margin-top:0;width:46px;height:46px}
+  .slide-pin{min-height:clamp(320px,105vw,430px)}
+}
+@media(max-width:800px){
+  .section-head{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:18px;margin-bottom:32px}
+  .section-head>div:first-child{min-width:0}
+  .section-head .intro-card,.section-head .project-intro{width:100%;max-width:none;margin:0;align-self:stretch}
+  .section-title{max-width:100%;overflow-wrap:break-word;hyphens:none}
+  .intro-card{width:100%;max-width:none;padding:22px 20px;border-radius:16px}
+  .intro-card:before{left:20px}
+  .intro-card:after{right:8px;bottom:-36px;font-size:105px;color:#f9dfec99}
+  .intro-card p{font-size:clamp(16px,4.35vw,18px);line-height:1.55;overflow-wrap:break-word}
+  .intro-tag{gap:8px;font-size:9px;letter-spacing:1.65px}
+  .audience .section-head{gap:16px;margin-bottom:26px}
+  .audience .section-title{font-size:clamp(38px,10.8vw,56px);line-height:.98}
+}
+@media(max-width:520px){
+  .carousel-arrows{height:clamp(300px,105vw,420px);padding:0 10px}
+  .carousel-arrows .car-btn{margin-top:0;width:44px;height:44px;font-size:24px}
+  .slide-pin{min-height:clamp(300px,105vw,420px)}
+  .carousel-ui{margin-top:18px;gap:10px}
+  .car-dots{justify-content:center}
+  .car-hint{font-size:9px;letter-spacing:1.2px}
+  .section-head{gap:16px;margin-bottom:28px}
+  .section-title{font-size:clamp(37px,10.8vw,52px);letter-spacing:-1.2px}
+  .intro-card{padding:20px 18px}
+  .intro-card:before{left:18px}
+  .intro-card p{font-size:16px;line-height:1.55}
+  .intro-tag{font-size:8.5px;letter-spacing:1.4px}
+}
+@media(hover:none){.carousel-arrows .car-btn:hover{background:#fffdfdF2;border-color:#ffffffb8;color:#b7195c;transform:none}}
+@media(prefers-reduced-motion:reduce){.carousel-arrows .car-btn{backdrop-filter:none;-webkit-backdrop-filter:none}}
+
+
+.loader-pct{color:#ffc1d9;text-shadow:0 0 7px #ed5798,0 0 18px #ed5798a6,0 0 34px #ed579866;animation:pctGlow 1.8s ease-in-out infinite alternate}
+.loader-bar i{box-shadow:0 0 7px #ed5798,0 0 17px #ed5798a6}
+@keyframes pctGlow{from{text-shadow:0 0 5px #ed5798,0 0 12px #ed579866}to{text-shadow:0 0 9px #ff8fbc,0 0 24px #ed5798cc,0 0 38px #ed579899}}
+@media(prefers-reduced-motion:reduce){.loader-pct{animation:none}}
+
 </style>
 </head>
 <body>
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-<div class="intro" aria-hidden="true" title="Clique para pular"><div class="intro-inner"><div class="intro-mark">L<span>.</span>U<span>.</span></div><div class="intro-words">marketing<b>✦</b>criatividade<b>✦</b>comunicação</div><div class="intro-bar"></div></div></div>
+<div class="loader" id="loader" role="status" aria-label="Carregando o portfólio" title="Toque para pular"><div class="loader-inner"><div class="loader-mark">L<span>.</span>U<span>.</span></div><div class="loader-words"><span>Marketing</span><i>✦</i><span>Criatividade</span><i>✦</i><span>Comunicação</span></div><div class="loader-bar"><i></i></div><div class="loader-pct">0%</div></div></div>
 <div class="progress" aria-hidden="true"></div>
 <div class="grain"></div>
-<nav aria-label="Navegação principal"><a class="brand" href="#inicio" aria-label="Leticia Uchôa Pereira — início">L<span>.</span>U.</a><div class="navlinks" id="primary-navigation"><a href="#inicio">Início</a><a class="hot" href="#marketing">Marketing</a><a href="#sobre">Sobre mim</a><a href="#projetos">Projetos</a><a href="#habilidades">Habilidades</a><a href="#contato">Contato</a></div><button class="menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="primary-navigation">☰</button></nav>
+<nav aria-label="Navegação principal"><a class="brand" href="#inicio" aria-label="Leticia Uchôa Pereira — início">L<span>.</span>U.</a><div class="navlinks" id="primary-navigation"><a href="#inicio">Início</a><a class="hot" href="#marketing">Marketing</a><a href="#projetos">Projetos</a><a href="#sobre">Sobre mim</a><a href="#habilidades">Habilidades</a><a href="#contato">Contato</a></div><button class="menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="primary-navigation">☰</button></nav>
 <main id="conteudo">
 <header class="hero" id="inicio">
   <div class="hero-glow" aria-hidden="true"></div>
   <div>
-    <div class="eyebrow rise" style="--d:0s">Portfólio profissional</div>
+    <div class="eyebrow rise" style="--d:0s">Ideias que conectam</div>
     <h1 aria-label="Leticia Uchôa Pereira"><span class="ln" aria-hidden="true"><span class="ln-i" style="--d:.05s">LETICIA</span></span><span class="ln accent" aria-hidden="true"><span class="ln-i" style="--d:.15s">UCHÔA</span></span><span class="ln" aria-hidden="true"><span class="ln-i" style="--d:.25s">PEREIRA</span></span></h1>
     <div class="hero-role rise" style="--d:.4s"><b>Marketing</b> · Comunicação visual · Conteúdo digital</div>
     <p class="hero-copy rise" style="--d:.5s">Marketing, criatividade<br>e comunicação em <em>constante construção.</em></p>
@@ -348,7 +527,7 @@ img{max-width:100%}
       <span class="chip chip-open"><i></i> Aberta a oportunidades</span>
     </div>
   </div>
-  <div class="scroll-cue rise" style="--d:.9s" aria-hidden="true">role para explorar</div>
+  <div class="scroll-cue rise" style="--d:.9s" aria-hidden="true"><span>Role para descobrir</span><b class="scroll-cue-arrow">↓</b></div>
 </header>
 
 <div class="marquee" aria-label="Áreas de atuação: Marketing Digital, Marketing de Guerrilha, Social Media, Criação de Conteúdo, Comunicação Visual, Design Gráfico, Criatividade">
@@ -356,7 +535,7 @@ img{max-width:100%}
 </div>
 
 <section class="marketing" id="marketing">
-  <div class="section-head reveal"><div><div class="kicker">01 / foco principal</div><h2 class="section-title">marketing em<br><em>primeiro plano.</em></h2></div><p class="project-intro">É no marketing que criatividade e estratégia se encontram. Meu foco é entender pessoas, criar mensagens que fazem sentido e transformar ideias em comunicação com impacto real.</p></div>
+  <div class="section-head reveal"><div><div class="kicker">01 / foco principal</div><h2 class="section-title">marketing em<br><em>primeiro plano.</em></h2></div><div class="intro-card reveal" style="--rd:.1s"><span class="intro-tag"><i>✳</i> criatividade + estratégia</span><p>Meu foco é <em>entender pessoas</em>, criar mensagens que fazem sentido e transformar ideias em <strong>comunicação com impacto real.</strong></p></div></div>
   <div class="mk-grid">
     <article class="mk-card lead reveal" style="--rd:0s"><span class="mk-icon" aria-hidden="true">↗</span><div class="mk-num">01 — Estratégia</div><h3>Marketing</h3><p>Planejamento e desenvolvimento de ideias para fortalecer marcas, compreender públicos e criar conexões relevantes.</p><div class="mk-tags"><span>Estratégia</span><span>Planejamento</span><span>Marcas</span></div></article>
     <article class="mk-card reveal" style="--rd:.08s"><span class="mk-icon" aria-hidden="true">↯</span><div class="mk-num">02 — Comunicação</div><h3>Publicidade e Propaganda</h3><p>Criação de campanhas e mensagens que comunicam ideias, valorizam marcas e aproximam empresas de seus públicos.</p><div class="mk-tags"><span>Campanhas</span><span>Criação</span><span>Comunicação</span></div></article>
@@ -367,25 +546,92 @@ img{max-width:100%}
   <div class="mk-cta reveal"><a class="pill magnetic" href="#contato">Vamos criar juntos ↗</a><span>Aberta a estágios, projetos e primeiras oportunidades em marketing.</span></div>
 </section>
 
-<section class="about" id="sobre"><div class="section-head reveal"><div><div class="kicker">02 / um pouco sobre mim</div><h2 class="section-title">sobre <em>mim.</em></h2></div><p class="project-intro about-intro">Minha história, meu território e o olhar que levo para cada ideia.</p></div><div class="about-grid"><div class="reveal"><div class="about-photo-wrap"><img class="about-city-photo" src="assets/cidade-tiradentes-cinza.webp" width="675" height="453" loading="lazy" alt="Vista de Cidade Tiradentes, em São Paulo, em preto e branco"></div><div class="about-photo-caption">Cidade Tiradentes · São Paulo</div></div><div class="about-text reveal" style="--rd:.1s"><span class="about-label"><i></i> minha história</span><p class="about-lead">Sou <strong>Leticia Uchôa Pereira</strong>, recém-formada no Ensino Médio Técnico em Informática para Internet pela ETEC Cidade Tiradentes. Também concluí um curso modular de <strong>Marketing</strong>.</p><p>Cresci em Cidade Tiradentes, na periferia de São Paulo. Essa vivência influencia meu olhar sobre cultura, comunicação e as diferentes histórias que merecem ser ouvidas.</p><p>Tenho interesse em marketing, comunicação visual e criação de conteúdo. Busco oportunidades para desenvolver meus conhecimentos, colaborar em projetos e transformar ideias em comunicação relevante.</p><div class="about-tags"><span class="about-tags-label">Interesses</span><span>Marketing</span><span>Comunicação visual</span><span>Conteúdo digital</span></div><div class="location-note"><span aria-hidden="true">✦</span><span>Cidade Tiradentes, São Paulo · território que inspira meu olhar e meu trabalho.</span></div></div></div></section>
+<section class="audience" id="projetos" aria-labelledby="aud-title">
+  <div class="section-head reveal"><div><div class="kicker">02 / projetos selecionados</div><h2 class="section-title" id="aud-title">peças com estratégia<br><em>e personalidade.</em></h2></div>
+  <div class="intro-card reveal" style="--rd:.1s"><span class="intro-tag"><i>✧</i> quatro Pins selecionados</span><p>Identidade visual, conteúdo e processo criativo em projetos que mostram <em>estratégia, cuidado e personalidade.</em></p></div></div>
+  <div class="carousel reveal" id="carrossel" role="region" aria-roledescription="carrossel" aria-label="Projetos selecionados no Pinterest" tabindex="0">
+    <div class="carousel-viewport">
+      <div class="carousel-track">
+        <article class="slide" role="group" aria-roledescription="slide" aria-label="1 de 4">
+          <a class="slide-visual slide-pin" href="https://pin.it/4Ax8un798" target="_blank" rel="noopener noreferrer" aria-label="Abrir no Pinterest: Ice Mood — identidade visual e branding"><img class="slide-pin-blur" src="assets/projetos/ice-mood.webp" alt="" aria-hidden="true"><img class="slide-pin-image" src="assets/projetos/ice-mood.webp" width="736" height="414" loading="lazy" alt="Capa do projeto Ice Mood, logotipo em cores pastel sobre listras rosa e brancas"><span class="slide-num">01 / 04</span><span class="pin-overlay" aria-hidden="true">Ver no Pinterest <b>↗</b></span></a>
+          <div class="slide-body"><span class="slide-tag">Identidade visual · Branding</span><h3>Ice Mood — uma marca com sabor de diversão</h3><p>Identidade visual para uma sorveteria fictícia, com cores pastel, elementos lúdicos e personalidade delicada.</p><a class="pill solid slide-cta" href="https://pin.it/4Ax8un798" target="_blank" rel="noopener noreferrer">Abrir Pin <b>↗</b></a></div>
+        </article>
+        <article class="slide" role="group" aria-roledescription="slide" aria-label="2 de 4">
+          <a class="slide-visual slide-pin" href="https://pin.it/5o5vRSxIp" target="_blank" rel="noopener noreferrer" aria-label="Abrir no Pinterest: Social Media é estratégia, não só estética"><img class="slide-pin-blur" src="assets/projetos/social-media.webp" alt="" aria-hidden="true"><img class="slide-pin-image" src="assets/projetos/social-media.webp" width="736" height="920" loading="lazy" alt="Capa de um post sobre social media e estratégia digital"><span class="slide-num">02 / 04</span><span class="pin-overlay" aria-hidden="true">Ver no Pinterest <b>↗</b></span></a>
+          <div class="slide-body"><span class="slide-tag">Conteúdo digital · Social media</span><h3>Social media é estratégia, não só estética</h3><p>Um olhar sobre planejamento, identidade de marca e a intenção que existe por trás de cada publicação.</p><a class="pill solid slide-cta" href="https://pin.it/5o5vRSxIp" target="_blank" rel="noopener noreferrer">Abrir Pin <b>↗</b></a></div>
+        </article>
+        <article class="slide" role="group" aria-roledescription="slide" aria-label="3 de 4">
+          <a class="slide-visual slide-pin" href="https://br.pinterest.com/pin/241294492534583009/" target="_blank" rel="noopener noreferrer" aria-label="Abrir no Pinterest: O que me mantém criando, mesmo sem motivação"><img class="slide-pin-blur" src="assets/projetos/criatividade.webp" alt="" aria-hidden="true"><img class="slide-pin-image" src="assets/projetos/criatividade.webp" width="736" height="920" loading="lazy" alt="Capa de conteúdo sobre processo criativo, com retrato da autora"><span class="slide-num">03 / 04</span><span class="pin-overlay" aria-hidden="true">Ver no Pinterest <b>↗</b></span></a>
+          <div class="slide-body"><span class="slide-tag">Criação de conteúdo · Processo criativo</span><h3>O que me mantém criando, mesmo sem motivação?</h3><p>Um olhar pessoal sobre referências, organização, curiosidade e constância para continuar criando.</p><a class="pill solid slide-cta" href="https://br.pinterest.com/pin/241294492534583009/" target="_blank" rel="noopener noreferrer">Abrir Pin <b>↗</b></a></div>
+        </article>
+        <article class="slide" role="group" aria-roledescription="slide" aria-label="4 de 4">
+          <a class="slide-visual slide-pin" href="https://br.pinterest.com/pin/241294492534583097/" target="_blank" rel="noopener noreferrer" aria-label="Abrir no Pinterest: Menos posts, mais estratégia"><img class="slide-pin-blur" src="assets/projetos/menos-posts.webp" alt="" aria-hidden="true"><img class="slide-pin-image" src="assets/projetos/menos-posts.webp" width="736" height="920" loading="lazy" alt="Capa de post sobre comunicar melhor com intenção e estratégia"><span class="slide-num">04 / 04</span><span class="pin-overlay" aria-hidden="true">Ver no Pinterest <b>↗</b></span></a>
+          <div class="slide-body"><span class="slide-tag">Marketing de conteúdo · Estratégia</span><h3>Menos posts, mais estratégia</h3><p>Conteúdo sobre comunicar com intenção: planejamento, mensagem clara e escolhas melhores para cada marca.</p><a class="pill solid slide-cta" href="https://br.pinterest.com/pin/241294492534583097/" target="_blank" rel="noopener noreferrer">Abrir Pin <b>↗</b></a></div>
+        </article>
+      </div>
+      <div class="carousel-arrows" aria-label="Navegação do carrossel"><button class="car-btn car-prev" type="button" aria-label="Post anterior">‹</button><button class="car-btn car-next" type="button" aria-label="Próximo post">›</button></div>
+    </div>
+    <div class="carousel-ui"><div class="car-dots"></div><div class="car-count" aria-hidden="true"><b>01</b> / 04</div><span class="car-hint" aria-hidden="true">arraste →</span></div>
+    <div class="car-progress" aria-hidden="true"><i></i></div>
+  </div>
+</section>
 
-<section class="projects" id="projetos"><div class="section-head reveal"><div><div class="kicker">03 / projetos</div><h2 class="section-title">ideias em <em>construção.</em></h2></div><p class="project-intro">Uma seleção de trabalhos merece contexto, intenção e processo. Estou preparando esse espaço com cuidado.</p></div><div class="projects-empty reveal"><div class="projects-empty-mark" aria-hidden="true">L<span>.</span>U.</div><div class="projects-empty-copy"><span class="projects-status"><i></i> seleção em preparação</span><h3>Em breve, novos projetos.</h3><p>Estou organizando estudos e criações de marketing, conteúdo e comunicação visual para apresentar cada trabalho com clareza — da ideia ao resultado.</p><a class="pill" href="https://www.behance.net/leticiaucha" target="_blank" rel="noopener noreferrer">Acompanhe no Behance <b>↗</b></a></div><div class="projects-empty-orbit" aria-hidden="true">✳</div></div></section>
 
-<section class="skills" id="habilidades"><div class="section-head reveal"><div><div class="kicker">04 / o que levo para os projetos</div><h2 class="section-title">habilidades <em>&</em><br>ferramentas.</h2></div><p class="project-intro">Competências que venho desenvolvendo e ferramentas que me ajudam a transformar ideias em comunicação.</p></div><div class="skill-grid"><article class="skill main reveal"><div class="skill-icon">✳</div><h3>Marketing</h3><p>Conhecimentos em Marketing Digital e Marketing de Guerrilha.</p></article><article class="skill reveal" style="--rd:.08s"><div class="skill-icon">✧</div><h3>Design</h3><p>Noções de Design Gráfico e comunicação visual.</p></article><article class="skill reveal" style="--rd:.16s"><div class="skill-icon">↗</div><h3>Criatividade</h3><p>Exploração de contextos, novas abordagens e soluções relevantes.</p></article><article class="skill reveal" style="--rd:.24s"><div class="skill-icon">♡</div><h3>Comunicação</h3><p>Clareza ao dialogar, apresentar ideias e colaborar.</p></article></div><div class="kicker reveal" style="margin-top:38px">Ferramentas & tecnologias</div><div class="tools reveal"><span class="tool">Canva</span><span class="tool">Figma</span><span class="tool">Microsoft Word</span><span class="tool">Microsoft Excel</span><span class="tool">Informática para Internet</span></div></section>
+<section class="about" id="sobre"><div class="section-head reveal"><div><div class="kicker">03 / um pouco sobre mim</div><h2 class="section-title">sobre <em>mim.</em></h2></div><div class="intro-card reveal about-intro" style="--rd:.1s"><span class="intro-tag"><i>♡</i> quem está por trás</span><p>Minha história, <em>meu território</em> e o olhar que levo para cada ideia.</p></div></div><div class="about-grid"><div class="reveal"><div class="about-photo-wrap"><img class="about-city-photo" src="assets/cidade-tiradentes-cinza.webp" width="675" height="453" loading="lazy" alt="Vista de Cidade Tiradentes, em São Paulo, em preto e branco"></div><div class="about-photo-caption">Cidade Tiradentes · São Paulo</div></div><div class="about-text reveal" style="--rd:.1s"><span class="about-label"><i></i> uma história em construção</span><p class="about-lead">Sou <strong>Leticia Uchôa Pereira</strong>, recém-formada no Ensino Médio Técnico em Informática para Internet pela ETEC Cidade Tiradentes. Também concluí um curso modular de <strong>Marketing</strong>. Minha trajetória reúne dois interesses que me movem: tecnologia e comunicação.</p><div class="about-chapters"><div class="about-chapter"><span class="about-chapter-no">01</span><div class="about-chapter-copy"><h3>Minhas raízes</h3><p>Cresci em Cidade Tiradentes, na periferia de São Paulo. Esse território faz parte do meu repertório e influencia meu olhar para cultura, comunicação e histórias diversas que merecem ser ouvidas.</p></div></div><div class="about-chapter"><span class="about-chapter-no">02</span><div class="about-chapter-copy"><h3>O próximo capítulo</h3><p>Quero construir meu caminho em marketing, comunicação visual e criação de conteúdo: aprender com novos desafios, colaborar com pessoas e criar mensagens claras, criativas e relevantes.</p></div></div></div><div class="about-tags"><span class="about-tags-label">Interesses</span><span>Marketing</span><span>Comunicação visual</span><span>Conteúdo digital</span></div><div class="location-note"><span aria-hidden="true">✦</span><span>Minhas raízes: Cidade Tiradentes, São Paulo.</span></div></div></div></section>
 
-<section class="process"><div class="section-head reveal"><div><div class="kicker">05 / processo de desenvolvimento</div><h2 class="section-title">do conceito à <em>criação.</em></h2></div><p class="project-intro">Um percurso flexível: observar, experimentar, aprimorar e aprender em cada etapa.</p></div><div class="steps"><div class="step reveal"><span>01</span><h3>Pesquisa</h3><p>Buscar referências, entender o contexto e observar possibilidades.</p></div><div class="step reveal" style="--rd:.08s"><span>02</span><h3>Ideação</h3><p>Explorar caminhos, organizar ideias e experimentar conceitos.</p></div><div class="step reveal" style="--rd:.16s"><span>03</span><h3>Criação</h3><p>Transformar conceitos em propostas visuais e conteúdos.</p></div><div class="step reveal" style="--rd:.24s"><span>04</span><h3>Refinamento</h3><p>Ajustar escolhas e desenvolver a comunicação da proposta.</p></div><div class="step reveal" style="--rd:.32s"><span>05</span><h3>Aprendizado</h3><p>Observar o resultado, reconhecer aprendizados e evoluir.</p></div></div></section>
 
-<section class="contact" id="contato"><div class="contact-inner"><div class="reveal"><div class="kicker">06 / vamos conversar?</div><h2>vamos transformar<br>ideias em <em>possibilidades?</em></h2><p>Estou aberta a novas oportunidades, experiências, conexões e projetos de marketing que contribuam para meu desenvolvimento profissional.</p><a class="pill solid magnetic" href="mailto:letuprofissional@gmail.com">Entre em contato ↗</a></div><div class="socials reveal" style="--rd:.1s"><div class="socials-heading"><span class="socials-kicker">Conecte-se</span><strong>Encontre-me por aqui</strong></div><a href="mailto:letuprofissional@gmail.com"><b>✉</b> letuprofissional@gmail.com</a><a href="https://www.linkedin.com/in/leticia-uchôa-b62388390/" target="_blank" rel="noopener noreferrer"><b>in</b> LinkedIn · Leticia Uchôa</a><a href="https://github.com/wtfuchoa" target="_blank" rel="noopener noreferrer"><b>⌘</b> GitHub · @wtfuchoa</a><a href="https://www.behance.net/leticiaucha" target="_blank" rel="noopener noreferrer"><b>Be</b> Behance · uchoa</a></div></div></section>
+
+<section class="skills" id="habilidades"><div class="section-head reveal"><div><div class="kicker">04 / o que levo para os projetos</div><h2 class="section-title">habilidades <em>&</em><br>ferramentas.</h2></div><div class="intro-card reveal" style="--rd:.1s"><span class="intro-tag"><i>✦</i> o que me move</span><p>Competências que venho desenvolvendo e ferramentas que me ajudam a <em>transformar ideias em comunicação.</em></p></div></div><div class="skill-grid"><article class="skill main reveal"><div class="skill-icon">✳</div><h3>Marketing</h3><p>Conhecimentos em Marketing Digital e Marketing de Guerrilha.</p></article><article class="skill reveal" style="--rd:.08s"><div class="skill-icon">✧</div><h3>Design</h3><p>Noções de Design Gráfico e comunicação visual.</p></article><article class="skill reveal" style="--rd:.16s"><div class="skill-icon">↗</div><h3>Criatividade</h3><p>Exploração de contextos, novas abordagens e soluções relevantes.</p></article><article class="skill reveal" style="--rd:.24s"><div class="skill-icon">♡</div><h3>Comunicação</h3><p>Clareza ao dialogar, apresentar ideias e colaborar.</p></article></div><div class="kicker reveal" style="margin-top:38px">Ferramentas & tecnologias</div><div class="tools reveal"><span class="tool">Canva</span><span class="tool">Figma</span><span class="tool">Microsoft Word</span><span class="tool">Microsoft Excel</span><span class="tool">Informática para Internet</span></div></section>
+
+<section class="process"><div class="section-head reveal"><div><div class="kicker">05 / processo de desenvolvimento</div><h2 class="section-title">do conceito à <em>criação.</em></h2></div><div class="intro-card reveal" style="--rd:.1s"><span class="intro-tag"><i>↗</i> método flexível</span><p>Observar, experimentar, aprimorar e <em>aprender</em> em cada etapa.</p></div></div><div class="steps"><div class="step reveal"><span>01</span><h3>Pesquisa</h3><p>Buscar referências, entender o contexto e observar possibilidades.</p></div><div class="step reveal" style="--rd:.08s"><span>02</span><h3>Ideação</h3><p>Explorar caminhos, organizar ideias e experimentar conceitos.</p></div><div class="step reveal" style="--rd:.16s"><span>03</span><h3>Criação</h3><p>Transformar conceitos em propostas visuais e conteúdos.</p></div><div class="step reveal" style="--rd:.24s"><span>04</span><h3>Refinamento</h3><p>Ajustar escolhas e desenvolver a comunicação da proposta.</p></div><div class="step reveal" style="--rd:.32s"><span>05</span><h3>Aprendizado</h3><p>Observar o resultado, reconhecer aprendizados e evoluir.</p></div></div></section>
+
+<section class="contact" id="contato"><div class="contact-inner"><div class="reveal contact-copy"><div class="kicker">06 / vamos conversar?</div><h2>vamos transformar<br>ideias em <em>possibilidades?</em></h2><p class="contact-lead">Estou aberta a novas oportunidades, experiências, conexões e projetos de marketing que contribuam para meu desenvolvimento profissional.</p><div class="contact-actions"><a class="pill solid magnetic contact-cta" href="mailto:letuprofissional@gmail.com?subject=Contato%20pelo%20portf%C3%B3lio" aria-label="Enviar e-mail para Leticia Uchôa Pereira"><span>Entre em contato</span><b aria-hidden="true">↗</b></a><div class="contact-badge"><i></i> Aberta a novas conversas</div></div></div><div class="socials reveal" style="--rd:.1s"><div class="socials-heading"><span class="socials-kicker">Conecte-se</span><strong>Encontre-me por aqui</strong></div><a href="mailto:letuprofissional@gmail.com"><b>✉</b><span class="s-txt"><span class="s-k">E-mail</span>letuprofissional@gmail.com</span><span class="s-go">escrever ↗</span></a><a href="https://www.linkedin.com/in/leticia-uchôa-b62388390/" target="_blank" rel="noopener noreferrer"><b>in</b><span class="s-txt"><span class="s-k">LinkedIn</span>Leticia Uchôa</span><span class="s-go">abrir ↗</span></a><a href="https://github.com/wtfuchoa" target="_blank" rel="noopener noreferrer"><b>⌘</b><span class="s-txt"><span class="s-k">GitHub</span>@wtfuchoa</span><span class="s-go">abrir ↗</span></a><a href="https://pin.it/2vFkH95Sp" target="_blank" rel="noopener noreferrer"><b>P</b><span class="s-txt"><span class="s-k">Pinterest</span>madebyleuc</span><span class="s-go">abrir ↗</span></a></div></div></section>
 </main><footer><span class="footer-mark">L.U.</span><span>Leticia Uchôa Pereira · Portfólio pessoal</span><span>Marketing · Design · Criatividade</span></footer>
-<a class="float-cta" href="#contato"><b>✉</b> Vamos conversar</a>
+<a class="float-cta" href="#contato" aria-label="Vamos conversar"><b>✉</b> Vamos conversar</a>
 <script>
 (function () {
+  'use strict';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var raf = window.requestAnimationFrame || function (f) { return setTimeout(f, 16); };
 
-  // Menu mobile: estado acessível, fechamento por link, Escape e clique externo.
+  /* ---------- Carregamento ---------- */
+  var loader = $('#loader'), root = document.documentElement;
+  if (loader) {
+    var bar = $('.loader-bar i', loader), pct = $('.loader-pct', loader);
+    var t0 = performance.now(), minT = window.innerWidth < 700 ? 750 : 950;
+    var closed = false, p = 0, tick;
+    function closeLoader() {
+      if (closed) return;
+      closed = true;
+      clearInterval(tick);
+      bar.style.width = '100%'; pct.textContent = '100%';
+      setTimeout(function () {
+        loader.classList.add('out');
+        root.classList.remove('loading');
+        root.classList.add('seen');
+        setTimeout(function () { if (loader.parentNode) loader.parentNode.removeChild(loader); }, 900);
+        requestMeasure();
+      }, 140);
+    }
+    tick = setInterval(function () {
+      var t = (performance.now() - t0) / minT;
+      var loaded = document.readyState === 'complete';
+      var target = loaded ? 1 : Math.min(0.9, t * 0.9);
+      if (loaded && t < 1) target = Math.min(0.9, t * 0.9);
+      p += (target - p) * 0.2;
+      if (target === 1 && p > 0.985) p = 1;
+      bar.style.width = (p * 100).toFixed(1) + '%';
+      pct.textContent = Math.round(p * 100) + '%';
+      if (p === 1) closeLoader();
+    }, 33);
+    loader.addEventListener('click', function () { p = 1; bar.style.width = '100%'; closeLoader(); });
+    setTimeout(closeLoader, 4000);
+  }
+
+  /* ---------- Menu mobile ---------- */
   var menuButton = $('.menu'), navMenu = $('.navlinks');
   function closeMenu() {
     navMenu.classList.remove('mobile-open');
@@ -408,18 +654,14 @@ img{max-width:100%}
   document.addEventListener('click', function (e) { if (!navMenu.contains(e.target) && !menuButton.contains(e.target)) closeMenu(); });
   window.addEventListener('resize', function () { if (window.innerWidth > 900) closeMenu(); });
 
-  // Intro: clique para pular
-  var intro = $('.intro');
-  if (intro) intro.addEventListener('click', function () { intro.classList.add('skip'); document.documentElement.classList.add('seen'); });
-
-  // Faixa de marketing (duplicada para loop contínuo)
+  /* ---------- Faixa de marketing ---------- */
   var words = ['Marketing Digital', 'Marketing de Guerrilha', 'Social Media', 'Criação de Conteúdo', 'Comunicação Visual', 'Design Gráfico', 'Criatividade'];
   var track = $('.marquee-track');
   var html = '';
   for (var r = 0; r < 2; r++) words.forEach(function (w) { html += '<span>' + w + '</span><span class="sep">✦</span>'; });
   track.innerHTML = html;
 
-  // Manifesto: palavras acendem conforme o scroll
+  /* ---------- Manifesto ---------- */
   var manifesto = $('#manifesto');
   (function split(node) {
     Array.prototype.slice.call(node.childNodes).forEach(function (n) {
@@ -436,86 +678,216 @@ img{max-width:100%}
   })(manifesto);
   var mWords = $$('.w', manifesto);
 
-  // Revelação ao entrar na tela
+  /* ---------- Revelação no scroll ---------- */
   var revealEls = $$('.reveal');
   if ('IntersectionObserver' in window && !reduce) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (!e.isIntersecting) return;
         var el = e.target; el.classList.add('in'); io.unobserve(el);
-        // Depois de revelado, devolve as transições originais (hover rápido nos cards)
-        el.addEventListener('transitionend', function done(ev) { if (ev.target === el && ev.propertyName === 'opacity') { el.classList.remove('reveal', 'in'); el.removeEventListener('transitionend', done); } });
+        el.addEventListener('transitionend', function done(ev) {
+          if (ev.target === el && ev.propertyName === 'opacity') { el.classList.remove('reveal', 'in'); el.removeEventListener('transitionend', done); }
+        });
       });
-    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
     revealEls.forEach(function (el) { io.observe(el); });
   } else revealEls.forEach(function (el) { el.classList.add('in'); });
 
-  // Link ativo no menu
+  /* ---------- Carrossel ---------- */
+  (function carousel() {
+    var car = $('#carrossel');
+    if (!car) return;
+    var vp = $('.carousel-viewport', car), trackEl = $('.carousel-track', car), slides = $$('.slide', car);
+    var dotsBox = $('.car-dots', car), counter = $('.car-count b', car), barEl = $('.car-progress i', car);
+    var n = slides.length, idx = 0, DUR = 6500, timer = null, paused = false, visible = true;
+    barEl.style.setProperty('--dur', DUR + 'ms');
+
+    slides.forEach(function (s, k) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Ir para o slide ' + (k + 1));
+      b.addEventListener('click', function () { go(k); });
+      dotsBox.appendChild(b);
+    });
+    var dots = $$('button', dotsBox);
+
+    function render(offsetPx) {
+      trackEl.style.transform = 'translate3d(calc(' + (-idx * 100) + '% + ' + (offsetPx || 0) + 'px),0,0)';
+      counter.textContent = ('0' + (idx + 1)).slice(-2);
+    }
+    function updateUi() {
+      dots.forEach(function (d, k) {
+        if (k === idx) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+      });
+      slides.forEach(function (s, k) {
+        if (k === idx) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true');
+        s.inert = k !== idx;
+      });
+    }
+    function restartBar() {
+      barEl.classList.remove('run');
+      void barEl.offsetWidth;
+      if (!reduce) barEl.classList.add('run');
+    }
+    function schedule() {
+      clearTimeout(timer);
+      if (reduce) return;
+      timer = setTimeout(function () {
+        if (paused || !visible) { schedule(); return; }
+        go(idx + 1);
+      }, DUR);
+    }
+    function go(k) {
+      idx = (k + n) % n;
+      trackEl.classList.remove('no-anim');
+      render(0); updateUi(); restartBar(); schedule();
+    }
+    render(0); updateUi(); restartBar(); schedule();
+
+    $('.car-prev', car).addEventListener('click', function () { go(idx - 1); });
+    $('.car-next', car).addEventListener('click', function () { go(idx + 1); });
+
+    // Pausa ao passar o mouse ou focar o carrossel
+    car.addEventListener('mouseenter', function () { paused = true; car.classList.add('paused'); });
+    car.addEventListener('mouseleave', function () { paused = false; car.classList.remove('paused'); schedule(); });
+    car.addEventListener('focusin', function () { paused = true; car.classList.add('paused'); });
+    car.addEventListener('focusout', function () { paused = false; car.classList.remove('paused'); schedule(); });
+    document.addEventListener('visibilitychange', function () {
+      visible = !document.hidden;
+      if (visible) { restartBar(); schedule(); }
+    });
+
+    // Teclado
+    car.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1); }
+    });
+
+    // Arrastar / swipe
+    var startX = 0, delta = 0, dragging = false, moved = false, pointerId = null;
+    vp.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      dragging = true; moved = false; startX = e.clientX; delta = 0; pointerId = e.pointerId;
+      trackEl.classList.add('no-anim');
+    });
+    vp.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      delta = e.clientX - startX;
+      if (!moved && Math.abs(delta) > 6) { moved = true; vp.classList.add('dragging'); }
+      if (moved) render(delta);
+    });
+    function endDrag(e) {
+      if (!dragging) return;
+      dragging = false;
+      vp.classList.remove('dragging');
+      var w = vp.clientWidth || 1;
+      if (moved && Math.abs(delta) > Math.min(70, w * 0.14)) go(delta < 0 ? idx + 1 : idx - 1);
+      else { trackEl.classList.remove('no-anim'); render(0); }
+      delta = 0;
+      if (e && e.pointerId != null && vp.hasPointerCapture && vp.hasPointerCapture(e.pointerId)) vp.releasePointerCapture(e.pointerId);
+      pointerId = null;
+    }
+    vp.addEventListener('pointerup', endDrag);
+    vp.addEventListener('pointercancel', function (e) { trackEl.classList.remove('no-anim'); endDrag(e); });
+    vp.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    // Evita clique acidental em links depois de arrastar
+    vp.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  })();
+
+  /* ---------- Scroll: progresso, manifesto, parallax, CTA, link ativo ---------- */
   var sections = $$('main > [id]');
   var navLinks = $$('.navlinks a');
-
-  // Scroll: barra de progresso, manifesto, parallax, CTA flutuante, link ativo
   var progress = $('.progress'), floatCta = $('.float-cta'), hero = $('.hero'), contact = $('#contato'), city = $('.about-city-photo');
-  var ticking = false, lastLit = -1, lastCur = null;
+  var tops = [], heroH = 0, contactTop = 0, manTop = 0, manH = 1, cityTop = 0, cityH = 1, maxScroll = 1, vh = window.innerHeight;
+  var ticking = false, lastLit = -1, lastCur = null, lastFloat = null, cityShown = null, lastY = 0;
+
+  function measure() {
+    vh = window.innerHeight;
+    var sy = window.scrollY;
+    heroH = hero.offsetHeight;
+    tops = sections.map(function (s) { return Math.round(s.getBoundingClientRect().top + sy); });
+    contactTop = contact.getBoundingClientRect().top + sy;
+    var mr = manifesto.getBoundingClientRect(); manTop = mr.top + sy; manH = Math.max(1, mr.height);
+    if (city) { var cr = city.getBoundingClientRect(); cityTop = cr.top + sy; cityH = cr.height; }
+    maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+  }
+  function requestMeasure() { if ('requestIdleCallback' in window) requestIdleCallback(measure, { timeout: 400 }); else setTimeout(measure, 60); }
+
   function onScroll() {
     ticking = false;
-    var y = window.scrollY, vh = window.innerHeight, max = document.documentElement.scrollHeight - vh;
-    progress.style.setProperty('--p', max > 0 ? (y / max).toFixed(4) : 0);
+    var y = window.scrollY;
+    progress.style.setProperty('--p', Math.min(1, y / maxScroll).toFixed(4));
 
-    var mr = manifesto.getBoundingClientRect();
-    var t = reduce ? 1 : Math.min(1, Math.max(0, (vh * 0.85 - mr.top) / (mr.height + vh * 0.35)));
+    var t = reduce ? 1 : Math.min(1, Math.max(0, (vh * 0.85 - (manTop - y)) / (manH + vh * 0.35)));
     var lit = Math.round(t * mWords.length);
     if (lit !== lastLit) { lastLit = lit; mWords.forEach(function (w, i) { w.classList.toggle('on', i < lit); }); }
 
     if (city && !reduce) {
-      var cr = city.getBoundingClientRect();
-      if (cr.bottom > 0 && cr.top < vh) city.style.setProperty('--py', ((cr.top + cr.height / 2 - vh / 2) * -0.05).toFixed(1) + 'px');
+      var cTop = cityTop - y;
+      var show = cTop < vh && cTop + cityH > 0;
+      if (show !== cityShown) {
+        cityShown = show;
+        city.style.transform = show ? 'scale(1.12) translate3d(0,' + ((cTop + cityH / 2 - vh / 2) * -0.05).toFixed(1) + 'px,0)' : '';
+      } else if (show) {
+        city.style.transform = 'scale(1.12) translate3d(0,' + ((cTop + cityH / 2 - vh / 2) * -0.05).toFixed(1) + 'px,0)';
+      }
     }
 
-    var pastHero = y > hero.offsetHeight * 0.8;
-    var atContact = contact.getBoundingClientRect().top < vh * 0.75;
-    floatCta.classList.toggle('show', pastHero && !atContact);
+    // CTA flutuante: aparece só ao rolar para cima, para não cobrir o conteúdo durante a leitura
+    var pastHero = y > heroH * 0.8, beforeContact = contactTop - y > vh * 0.75;
+    var showFloat = pastHero && beforeContact && (y < lastY - 2 || (lastFloat && y <= lastY + 2));
+    lastY = y;
+    if (showFloat !== lastFloat) { lastFloat = showFloat; floatCta.classList.toggle('show', showFloat); }
 
     var current = '';
-    sections.forEach(function (s) { if (s.getBoundingClientRect().top < vh * 0.4) current = s.id; });
+    for (var i = 0; i < tops.length; i++) { if (y + vh * 0.4 > tops[i]) current = sections[i].id; else break; }
     if (current !== lastCur) { lastCur = current; navLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + current); }); }
   }
-  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-  window.addEventListener('resize', onScroll);
-  onScroll();
+  function onScrollRaf() { if (!ticking) { ticking = true; raf(onScroll); } }
+
+  window.addEventListener('scroll', onScrollRaf, { passive: true });
+  var rt;
+  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { measure(); onScrollRaf(); }, 150); }, { passive: true });
+  window.addEventListener('load', measure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  measure(); onScroll();
 
   if (reduce || !finePointer) return;
 
-  // Brilho que segue o cursor no hero + inclinação 3D da foto
-  var glow = $('.hero-glow'), tilt = $('#tilt');
+  /* ---------- Brilho + inclinação (desktop) ---------- */
+  var glow = $('.hero-glow'), tilt = $('#tilt'), tr = null;
+  tilt.addEventListener('mouseenter', function () { tr = tilt.getBoundingClientRect(); });
   hero.addEventListener('mousemove', function (e) {
     var r = hero.getBoundingClientRect();
-    var x = e.clientX - r.left, y = e.clientY - r.top;
-    glow.style.setProperty('--mx', x + 'px');
-    glow.style.setProperty('--my', y + 'px');
-    var tr = tilt.getBoundingClientRect();
+    glow.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    glow.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    if (!tr) tr = tilt.getBoundingClientRect();
     var dx = (e.clientX - (tr.left + tr.width / 2)) / r.width;
     var dy = (e.clientY - (tr.top + tr.height / 2)) / r.height;
     tilt.style.transform = 'rotateY(' + (dx * 12).toFixed(2) + 'deg) rotateX(' + (-dy * 10).toFixed(2) + 'deg)';
   });
-  hero.addEventListener('mouseleave', function () { tilt.style.transform = ''; });
+  hero.addEventListener('mouseleave', function () { tilt.style.transform = ''; tr = null; });
 
-  // Holofote dentro dos cards de marketing
+  /* ---------- Holofote nos cards ---------- */
   $$('.mk-card').forEach(function (c) {
+    var rect = null;
+    c.addEventListener('mouseenter', function () { rect = c.getBoundingClientRect(); });
     c.addEventListener('mousemove', function (e) {
-      var r = c.getBoundingClientRect();
-      c.style.setProperty('--x', (e.clientX - r.left) + 'px');
-      c.style.setProperty('--y', (e.clientY - r.top) + 'px');
+      if (!rect) rect = c.getBoundingClientRect();
+      c.style.setProperty('--x', (e.clientX - rect.left) + 'px');
+      c.style.setProperty('--y', (e.clientY - rect.top) + 'px');
     });
   });
 
-  // Botões magnéticos
+  /* ---------- Botões magnéticos ---------- */
   $$('.magnetic').forEach(function (b) {
+    var rect = null;
+    b.addEventListener('mouseenter', function () { rect = b.getBoundingClientRect(); });
     b.addEventListener('mousemove', function (e) {
-      var r = b.getBoundingClientRect();
-      b.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * 0.25).toFixed(1) + 'px,' + ((e.clientY - r.top - r.height / 2) * 0.35).toFixed(1) + 'px)';
+      if (!rect) rect = b.getBoundingClientRect();
+      b.style.transform = 'translate(' + ((e.clientX - rect.left - rect.width / 2) * 0.25).toFixed(1) + 'px,' + ((e.clientY - rect.top - rect.height / 2) * 0.35).toFixed(1) + 'px)';
     });
-    b.addEventListener('mouseleave', function () { b.style.transform = ''; });
+    b.addEventListener('mouseleave', function () { b.style.transform = ''; rect = null; });
   });
 })();
 </script>
